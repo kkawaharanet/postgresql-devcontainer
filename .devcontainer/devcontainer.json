@@ -1,0 +1,23 @@
+{
+  "name": "sql-environment",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-ossdata.vscode-pgsql",
+        "jebbs.plantuml"
+      ]
+    }
+  },
+  "remoteUser": "postgres",
+  "containerEnv": {
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "db",
+    "POSTGRES_USER": "postgres"
+  },
+  "postCreateCommand": "sudo pg_createcluster 17 main --start && sudo -u postgres psql -c \"ALTER USER postgres PASSWORD 'postgres';\" && sudo -u postgres psql -c \"CREATE DATABASE db;\"",
+  "postStartCommand": "sudo chown postgres:postgres /var/run/postgresql && sudo service postgresql start"
+}
